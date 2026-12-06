@@ -4,9 +4,9 @@ public:
         int prof=0;
         int maxprof=0;
         int buy=0;
-        int sell=0;
+        int sell=1;
         while(sell<prices.size()){
-            if(prices[buy]>=prices[sell]) buy=sell;
+            if(prices[buy]>prices[sell]) buy=sell;
             prof=prices[sell]-prices[buy];
             maxprof=max(maxprof, prof);
             sell++;
