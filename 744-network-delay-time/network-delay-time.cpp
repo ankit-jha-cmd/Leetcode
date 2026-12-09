@@ -5,30 +5,29 @@ public:
         for(int i=0;i<times.size();i++){
             int a=times[i][0];
             int b=times[i][1];
-            int w=times[i][2];
-            adj[a].push_back({b,w});
+            int wt=times[i][2];
+            adj[a].push_back({b,wt});
         }
-
         priority_queue<pair<int,int>, vector<pair<int, int>>, greater<pair<int, int>>>pq;
         vector<int>dist(n+1, INT_MAX);
         dist[k]=0;
         pq.push({0, k});
         while(!pq.empty()){
-            int d=pq.top().first;
             int node=pq.top().second;
+            int wt= pq.top().first;
             pq.pop();
             for(auto it: adj[node]){
-                if(d+ it.second < dist[it.first]){
-                    dist[it.first]=d+it.second;
+                if(wt+it.second<dist[it.first]){
+                    dist[it.first]=wt+it.second;
                     pq.push({dist[it.first], it.first});
                 }
             }
         }
-        int maxdist=0;
+        int ans=INT_MIN;
         for(int i=1;i<=n;i++){
             if(dist[i]==INT_MAX) return -1;
-            maxdist=max(maxdist, dist[i]);
+            ans=max(dist[i], ans);
         }
-        return maxdist;
+        return ans;
     }
 };
