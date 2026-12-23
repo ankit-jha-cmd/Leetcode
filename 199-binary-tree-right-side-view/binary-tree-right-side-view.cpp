@@ -14,14 +14,14 @@ public:
     vector<int> rightSideView(TreeNode* root) {
         queue<TreeNode*>q;
         if(!root) return {};
-        q.push(root);
         vector<int>ans;
+        q.push(root);
         while(!q.empty()){
-            int size= q.size();
-            for(int i=0;i<size;i++){
+            int len=q.size();
+            for(int i=0;i<len; i++){
                 TreeNode* curr= q.front();
                 q.pop();
-                if(i==size-1) ans.push_back(curr->val);
+                if(i==len-1) ans.push_back(curr->val);
                 if(curr->left) q.push(curr->left);
                 if(curr->right) q.push(curr->right);
             }
