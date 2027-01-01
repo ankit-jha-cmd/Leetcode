@@ -11,17 +11,18 @@
  */
 class Solution {
 public:
-int maxSum(TreeNode* root, int k, long long sum){
+int countSum(TreeNode* root, int k, long long sum){
     if(!root) return 0;
-    sum+=root->val;
     int cnt=0;
+    sum+=root->val;
     if(sum==k) cnt+=1;
-    int left=maxSum(root->left, k, sum);
-    int right= maxSum(root->right, k, sum);
+    int left = countSum(root->left, k, sum);
+    int right = countSum(root->right, k, sum);
     return cnt+left+right;
+
 }
     int pathSum(TreeNode* root, int targetSum) {
         if(!root) return 0;
-        return maxSum(root, targetSum, 0)+pathSum(root->left, targetSum)+pathSum(root->right, targetSum);
+        return countSum(root, targetSum, 0)+pathSum(root->left, targetSum)+pathSum(root->right, targetSum);
     }
 };
